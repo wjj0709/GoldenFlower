@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>炸金花在线游戏</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-crown"></i> 炸金花在线游戏</h1>
+            <p class="subtitle">基于 Rust + Salvo 构建的实时扑克游戏</p>
+        </header>
+        
+        <div class="game-container">
+            <!-- 游戏控制面板 -->
+            <div class="control-panel">
+                <div class="game-section" id="game-setup">
+                    <h2><i class="fas fa-gamepad"></i> 游戏大厅</h2>
+                    <div class="form-group">
+                        <input type="text" id="playerName" placeholder="输入你的昵称" maxlength="20">
+                        <button onclick="createGame()" class="btn btn-primary">
+                            <i class="fas fa-plus-circle"></i> 创建新房间
+                        </button>
+                        <div class="join-section">
+                            <input type="text" id="gameCode" placeholder="输入房间号">
+                            <button onclick="joinGame()" class="btn btn-secondary">
+                                <i class="fas fa-sign-in-alt"></i> 加入房间
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 游戏状态显示 -->
+                <div class="game-section" id="game-status" style="display: none;">
+                    <h2><i class="fas fa-info-circle"></i> 游戏状态</h2>
+                    <div id="status-content"></div>
+                </div>
+                
+                <!-- 玩家动作面板 -->
+                <div class="game-section" id="action-panel" style="display: none;">
+                    <h2><i class="fas fa-play-circle"></i> 玩家操作</h2>
+                    <div class="action-buttons">
+                        <button onclick="playerAction('check')" class="btn-action btn-check">
+                            <i class="fas fa-check"></i> 过牌
+                        </button>
+                        <button onclick="playerAction('call')" class="btn-action btn-call">
+                            <i class="fas fa-sync-alt"></i> 跟注
+                        </button>
+                        <div class="raise-section">
+                            <input type="number" id="raiseAmount" placeholder="加注额" min="10" value="20">
+                            <button onclick="playerAction('raise')" class="btn-action btn-raise">
+                                <i class="fas fa-arrow-up"></i> 加注
+                            </button>
+                        </div>
+                        <button onclick="playerAction('fold')" class="btn-action btn-fold">
+                            <i class="fas fa-times"></i> 弃牌
+                        </button>
+                        <button onclick="playerAction('allin')" class="btn-action btn-allin">
+                            <i class="fas fa-fire"></i> 全下
+                        </button>
+                        <button onclick="lookCards()" class="btn-action btn-look">
+                            <i class="fas fa-eye"></i> 看牌
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 游戏主区域 -->
+            <div class="game-main">
+                <div class="table-container">
+                    <div class="poker-table">
+                        <div class="pot-display">
+                            <h3><i class="fas fa-coins"></i> 底池</h3>
+                            <div class="pot-amount" id="pot-amount">0</div>
+                        </div>
+                        
+                        <!-- 玩家位置将通过JS动态生成 -->
+                        <div class="players-container" id="players-container">
+                            <!-- 玩家位置将在这里动态显示 -->
+                        </div>
+                        
+                        <!-- 当前行动指示器 -->
+                        <div class="action-indicator" id="action-indicator">
+                            <div class="indicator-pulse"></div>
+                            <span>等待玩家行动...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 游戏日志 -->
+                <div class="game-log">
+                    <h3><i class="fas fa-history"></i> 游戏日志</h3>
+                    <div class="log-content" id="game-log">
+                        <div class="log-entry">欢迎来到炸金花游戏！</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>当前连接状态: <span id="connection-status" class="status-offline">离线</span></p>
+            <p class="version">v0.2.0 | 使用 Salvo 0.89 | 最小玩家: 2 | 最大玩家: 17</p>
+        </footer>
+    </div>
+    
+    <!-- 玩家手牌模态框 -->
+    <div class="modal" id="cards-modal" style="display: none;">
+        <div class="modal-content">
+            <h2><i class="fas fa-cards"></i> 你的手牌</h2>
+            <div class="cards-display" id="my-cards"></div>
+            <button onclick="closeModal()" class="btn btn-close">关闭</button>
+        </div>
+    </div>
+    
+    <script src="/app.js"></script>
+</body>
+</html>
