@@ -1,80 +1,50 @@
-# 新增功能说明
-## 1. 排行榜系统
-玩家积分、胜率、总游戏数、总盈利统计
+# 游戏规则说明
 
-支持查看前20名排行榜
+## 游戏流程：
+- 玩家连接服务器后输入名称加入
+- 所有玩家输入 ready 准备开始
+- 每人发3张牌
+- 进行多轮下注
+- 最后摊牌比较牌型
 
-数据持久化存储到 data/leaderboard.json
+## 牌型大小（从大到小）：
+- 同花顺
+- 三条
+- 顺子
+- 同花
+- 一对
+- 高牌
 
-自动更新玩家统计数据
-
-## 2. 房间系统
-创建公开/私有房间（可设置密码）
-
-查看房间列表及状态
-
-房间人数限制和观战人数统计
-
-房间信息实时更新
-
-## 3. 断线重连
-每个玩家生成唯一重连令牌
-
-会话信息持久化存储到 data/sessions.json
-
-30分钟内可重新连接
-
-自动清理过期会话
-
-## 4. 观战模式
-观战者可观看游戏但不能参与
-
-观战者可以聊天
-
-观战者接收游戏状态更新
-
-观战者人数不限
+## 下注规则：
+- 每轮玩家可以：跟注、加注、过牌、弃牌、全下
+- 当前注额为0时可以过牌
+- 加注必须大于当前注额
 
 # 使用说明
 服务器启动：
 
 ```bash
-cargo run --release -- server --addr 0.0.0.0:8888
+cargo run --bin server
+# 或指定端口
+cargo run --bin server -- 127.0.0.1:9999
 ```
 
 客户端连接：
 
 ```bash
 # 普通连接
-cargo run --release -- client --addr 127.0.0.1:8888 --name 玩家1
+cargo run --bin client
+# 或指定名称
+cargo run --bin client -- 127.0.0.1:8080 "张三"
 ```
 
-# 观战模式
-
-```bash
-cargo run --release -- client --addr 127.0.0.1:8888 --name 观众1 --spectate
-```
-
-# 自动加入房间
-
-```bash
-cargo run --release -- client --addr 127.0.0.1:8888 --name 玩家2 --room 房间ID
-```
-
-# 断线重连
-
-```bash
-cargo run --release -- client --addr 127.0.0.1:8888 --name 玩家1 --reconnect 令牌
-```
-
-客户端命令：
-
-```bash
-/rooms - 查看房间列表
-/create 房间名 [密码] - 创建房间
-/join 房间ID [密码] - 加入房间
-/spectate 房间ID - 观战模式
-/leaderboard - 查看排行榜
-/reconnect 令牌 - 重新连接
-/help - 显示所有命令
-```
+# 游戏命令：
+- ready - 准备开始
+- bet 100 - 下注100
+- call - 跟注
+- check - 过牌
+- fold - 弃牌
+- raise 200 - 加注到200
+- all-in - 全下
+- chat 大家好 - 聊天
+- help - 显示帮助
